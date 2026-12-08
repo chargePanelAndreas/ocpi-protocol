@@ -35,6 +35,18 @@ class ChargingPeriod implements JsonSerializable
         return $this;
     }
 
+    public function removeDimension(CdrDimensionType $dimensionType): self
+    {
+        $index = $this->searchCdrDimension($dimensionType);
+
+        if ($index !== null) {
+            unset($this->cdrDimensions[$index]);
+            // Re-index the array to maintain consecutive keys
+            $this->cdrDimensions = array_values($this->cdrDimensions);
+        }
+        return $this;
+    }
+
     public function getStartDate(): DateTime
     {
         return $this->startDate;
